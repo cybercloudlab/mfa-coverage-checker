@@ -1,0 +1,21 @@
+display_name,user_principal_name,mfa_registered,is_admin,last_sign_in,account_enabled
+Alex Nguyen,alex.nguyen@example.com,Yes,Yes,2026-11-28,Yes
+Sam Smith,sam.smith@example.com,Yes,No,2026-11-21,Yes
+Priya Patel,priya.patel@example.com,No,No,2026-07-04,Yes
+Liam Brown,liam.brown@example.com,Yes,No,2026-11-24,Yes
+Mia Wilson,mia.wilson@example.com,Yes,No,2026-11-30,Yes
+Noah Taylor,noah.taylor@example.com,No,Yes,2026-10-22,Yes
+Ava Lee,ava.lee@example.com,Yes,No,2026-05-15,Yes
+Ethan Martin,ethan.martin@example.com,Yes,No,2026-11-26,Yes
+Zoe White,zoe.white@example.com,Yes,No,2026-11-29,Yes
+Lucas Clark,lucas.clark@example.com,No,No,2026-08-28,Yes
+Isla Hall,isla.hall@example.com,Yes,No,2026-11-19,Yes
+Jack Young,jack.young@example.com,Yes,Yes,2026-11-01,Yes
+Chloe King,chloe.king@example.com,Yes,No,2026-11-23,Yes
+Ryan Wright,ryan.wright@example.com,Yes,No,2026-11-27,Yes
+Grace Scott,grace.scott@example.com,No,No,2026-10-02,Yes
+Leo Green,leo.green@example.com,Yes,No,2026-08-03,Yes
+Emma Baker,emma.baker@example.com,Yes,No,2026-11-25,No
+Oliver Adams,oliver.adams@example.com,Yes,No,2026-11-22,Yes
+Ruby Hill,ruby.hill@example.com,Yes,No,2026-11-16,Yes
+Max Ward,max.ward@example.com,Yes,No,2026-11-09,Yes
