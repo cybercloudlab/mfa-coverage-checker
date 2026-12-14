@@ -1,65 +1,66 @@
 # MFA coverage checker
 
-A small Python tool that reads a user account export and flags identity risks that the ASD Essential Eight targets:
+This is a small Python script that reads a list of user accounts and picks out the ones that are a risk because they don't have multi-factor authentication (MFA), or haven't been used for a long time. It supports the MFA and admin privilege controls in the ASD Essential Eight.
 
-- **Admin accounts without MFA** (highest risk: an attacker who gets one password gets admin rights)
-- **Accounts without MFA**
-- **Stale accounts**: enabled accounts nobody has signed in to for 90+ days, which are easy targets because no one notices misuse
+## Why I built it
 
-It also reports overall MFA coverage as a percentage.
+When doing Essential Eight uplift work, the MFA gaps are usually not across the whole organisation. It's normally a handful of accounts that got missed - an admin account, a contractor, or someone who left and whose account was never disabled. Going through an export by hand to find these takes time and it is easy to miss one.
 
-## Why
+I also wanted a practical project to build up my Python, so this was a good fit.
 
-Multi-factor authentication and restricting administrative privileges are two of the Essential Eight mitigation strategies. In practice, the gaps are usually a few accounts that were missed: a service desk admin, a contractor, a leaver who was never disabled. This script finds them in seconds from a standard export.
+## What it does
+
+The script:
+
+-   reads the user accounts from `sample_users.csv`
+-   skips disabled accounts, as they can't be used to sign in
+-   lists the accounts without MFA
+-   flags admin accounts without MFA as high risk
+-   lists stale accounts (no sign-in for 90 days or more)
+-   shows the number of accounts checked and the MFA coverage as a percentage
+
+It does not connect to Microsoft 365 or change any accounts. It only reads the file.
 
 ## How to run
 
-Requires Python 3.9 or later. No extra packages.
+You need Python 3. Nothing else needs to be installed.
 
 ```
-python mfa_checker.py sample_users.csv
+python3 my_mfa_check.py
 ```
 
-Options:
-
-| Option | What it does | Default |
-| --- | --- | --- |
-| `--stale-days 60` | Days without sign-in before an account counts as stale | 90 |
-| `--as-of 2026-12-01` | Date to measure from (useful for repeatable results) | Today |
+The review date and the 90 day limit are set at the top of the script (`AS_OF` and `STALE_DAYS`) and can be changed there. I used a fixed date of 1 December 2026 so the results are the same each time it is run.
 
 ## Example output
 
 ```
-MFA coverage report (as of 2026-12-01)
-Enabled accounts checked: 19
-MFA coverage: 79%
+STALE: Priya Patel - 150 days since last sign-in
+Priya Patel
+HIGH RISK (admin): Noah Taylor
+STALE: Ava Lee - 200 days since last sign-in
+STALE: Lucas Clark - 95 days since last sign-in
+Lucas Clark
+Grace Scott
+STALE: Leo Green - 120 days since last sign-in
 
-HIGH RISK - admin accounts without MFA: 1
-  - Noah Taylor <noah.taylor@example.com> (admin, last sign-in 40 days ago)
-...
+Accounts checked: 19
+Without MFA: 4
+MFA coverage: 79%
+Stale accounts: 4
 ```
 
-## Input format
+Some accounts show up twice because they have more than one problem. Those are the ones I would look at first.
 
-A CSV file with these columns:
+## The data
 
-| Column | Example |
-| --- | --- |
-| display_name | Alex Nguyen |
-| user_principal_name | alex.nguyen@example.com |
-| mfa_registered | Yes / No |
-| is_admin | Yes / No |
-| last_sign_in | 2026-11-28 (YYYY-MM-DD) |
-| account_enabled | Yes / No |
+All the users in `sample_users.csv` are made up and use the `example.com` domain. The `.gitignore` file stops any other CSV file being uploaded, so a real user export can't be published here by mistake.
 
-## Security notes
+## How I built it
 
-- **Sample data only.** `sample_users.csv` is entirely made up and uses the reserved `example.com` domain. Never commit real user exports to a repository.
-- **Input is validated.** Missing columns stop the script with a clear error. Rows with unexpected values are skipped with a warning rather than guessed at, because a wrong guess could hide a real risk.
-- **Read-only.** The script only reads a file. It does not connect to Microsoft 365 or change any account.
+I built this one step at a time with help from an AI assistant, writing, running and fixing each step myself and committing as I went. Along the way I edited the wrong column in the CSV while testing, left an extra `==` in a comparison that made the check quietly return nothing, and joined two lines of code into one by accident. Finding and fixing those taught me more than the parts that worked first time.
 
-## Possible next steps
+## Things to add next
 
-- Export the report to CSV for a risk register
-- Read sign-in data directly from Microsoft Graph instead of a CSV export
-- Add unit tests
+-   save the results to a CSV file
+-   handle a badly formatted date instead of stopping with an error
+-   let the file name and date be entered when running the script
