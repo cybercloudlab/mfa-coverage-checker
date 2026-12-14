@@ -6,6 +6,8 @@ no_mfa = 0
 with open("sample_users.csv") as file:
     reader = csv.DictReader(file)
     for row in reader:
+        if row["account_enabled"].strip().lower() != "yes":
+            continue
         total = total + 1
         if row["mfa_registered"].strip().lower() == "no":
             no_mfa = no_mfa + 1
