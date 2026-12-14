@@ -57,7 +57,7 @@ All the users in `sample_users.csv` are made up and use the `example.com` domain
 
 ## How I built it
 
-I built this one step at a time with help from an AI assistant, writing, running and fixing each step myself and committing as I went. Along the way I edited the wrong column in the CSV while testing, left an extra `==` in a comparison that made the check quietly return nothing, and joined two lines of code into one by accident. Finding and fixing those taught me more than the parts that worked first time.
+I built this one step at a time writing, running and fixing each step and committing as I went. Along the way I edited the wrong column in the CSV while testing, left an extra `==` in a comparison that made the check quietly return nothing, and joined two lines of code into one by accident. Finding and fixing those taught me more than the parts that worked first time.
 
 ## Things to add next
 
